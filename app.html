@@ -11992,6 +11992,10 @@ const TABS = [
 ];
 
 const FS_KEY = "clavis-note-zoom";
+// 画面全体の基準倍率（PCのみ）。保存している文字サイズの値（FS_OPTIONS の val）はそのままにして、
+// 画面に当てるときだけこの倍率を掛ける。「中」(1) で本文が 12.5〜15px 程度になる。
+// 元の大きさに戻すときはここを 1 にするだけでよい。
+const UI_BASE_SCALE = 1.25;
 const FS_OPTIONS = [{label:"小",val:"0.85"},{label:"中",val:"1"},{label:"大",val:"1.15"},{label:"特大",val:"1.3"}];
 
 // 困ったときはFAQ(バックアップメニューから開く)
@@ -12592,7 +12596,7 @@ function App(){
   const [fs,setFs]=useState(()=>localStorage.getItem(FS_KEY)||"1");
   // ヘッダー応答性: ヘッダーは App ルートの zoom(fs) 配下で拡大され実効幅が縮むため、
   // 実効幅(=ウィンドウ幅÷ズーム倍率)でタブ/右側コントロールの畳み方を決める。
-  const headerZoom=isMobile?1:(parseFloat(fs)||1);
+  const headerZoom=isMobile?1:(parseFloat(fs)||1)*UI_BASE_SCALE;
   const headerEffW=winW/headerZoom;
   // 狭くなるほど順に畳む: ①事務所名を隠す → ②Drive/バックアップをアイコン化 → ③タブをアイコン化
   const showOffice=!isMobile&&headerEffW>=1260;   // 事務所名は十分広いときだけ表示
@@ -13741,7 +13745,7 @@ function App(){
   return(
     <MobileContext.Provider value={isMobile}>
     <LicenseEditContext.Provider value={canEdit}>
-    <div style={{minHeight:"100vh",background:"#eeede8",zoom:isMobile?"1":fs,"--header-h":(baseHeaderH+bannerOffset)+"px"}}>
+    <div style={{minHeight:"100vh",background:"#eeede8",zoom:isMobile?"1":String((parseFloat(fs)||1)*UI_BASE_SCALE),"--header-h":(baseHeaderH+bannerOffset)+"px"}}>
       {!canEdit&&<style>{".lic-edit-gate{opacity:.45!important;pointer-events:none!important;filter:grayscale(.6)!important;}"}</style>}
       <ConflictConfirmModal info={conflictModalInfo} onResolve={handleConflictResolve}/>
       <RestoreConfirmModal info={restoreModalInfo} onResolve={handleRestoreResolve}/>
