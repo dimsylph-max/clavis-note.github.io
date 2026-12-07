@@ -2101,7 +2101,7 @@ function DashUnpaidList({payments,cases,clients,onUpdatePayment,onClickItem}){
                   </div>
                   {!isOpen?(
                     <button onClick={()=>handleOpen(p)} style={{fontSize:11,padding:"5px 10px",borderRadius:6,border:"0.5px solid var(--accent)",background:"transparent",color:"var(--accent-text)",cursor:"pointer",whiteSpace:"nowrap",fontWeight:500}}>
-                      💴 入金
+                      <span style={{display:"inline-flex",alignItems:"center",gap:4}}><Icon name="yen" size={12}/>入金</span>
                     </button>
                   ):(
                     <button onClick={handleClose} style={{fontSize:11,padding:"5px 10px",borderRadius:6,border:"0.5px solid rgba(0,0,0,0.15)",background:"transparent",color:"#999",cursor:"pointer"}}>✕</button>
