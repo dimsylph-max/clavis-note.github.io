@@ -3736,7 +3736,7 @@ function Dashboard({data,setData,onNavClient,onNavCase,onNavPayment,onNavMaster}
         <div style={{display:"flex",flexDirection:"column",gap:14}}>
           <DashUnpaidList payments={confirmedPayments} cases={cases} clients={clients} onUpdatePayment={p=>setData(prev=>({...prev,payments:(prev.payments||[]).map(x=>x.payment_id===p.payment_id?p:x)}))} onClickItem={p=>setModal({type:"payment",data:p,cases})}/>
           <DashProspects payments={prospectPayments} onClickItem={p=>setSelectedProspect(p)} onNew={()=>setShowNewProspect(true)}/>
-          {/* リンク集はホームから外した（タブで足りるため）。保存データ・状態はそのまま残している */}
+          <DashQuickLinks links={links} setLinks={setLinks}/>
         </div>
       </div>
 
